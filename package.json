@@ -1,0 +1,23 @@
+{
+  "name": "nuvia-status",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["shared", "monitor", "web"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "test": "npm run test --workspace monitor --if-present",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "monitor": "npm run start --workspace monitor",
+    "web:dev": "npm run dev --workspace web",
+    "web:build": "npm run build --workspace web"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.5",
+    "@types/node": "^22.10.0",
+    "typescript": "~5.9.3"
+  }
+}
