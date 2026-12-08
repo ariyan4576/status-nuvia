@@ -30,7 +30,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
     description: 'Viewing, creating and reacting to posts',
     group: 'core',
     intervalMinutes: 5,
-    checks: [{ id: 'database-read', kind: 'supabase-rpc', rpc: 'nuvia_health' }],
+    checks: [{ id: 'database-read', kind: 'supabase-rpc', rpc: 'nuvia_health', args: { p_area: 'feed' } }],
   },
   {
     id: 'reels-stories',
@@ -39,7 +39,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
     group: 'core',
     intervalMinutes: 5,
     checks: [
-      { id: 'database-read', kind: 'supabase-rpc', rpc: 'nuvia_health' },
+      { id: 'database-read', kind: 'supabase-rpc', rpc: 'nuvia_health', args: { p_area: 'stories' } },
       { id: 'media-delivery', kind: 'http', urlEnv: 'NUVIA_MEDIA_PUBLIC_TEST_URL' },
     ],
   },
@@ -49,7 +49,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
     description: 'Searching and browsing topics',
     group: 'core',
     intervalMinutes: 5,
-    checks: [{ id: 'database-read', kind: 'supabase-rpc', rpc: 'nuvia_health' }],
+    checks: [{ id: 'database-read', kind: 'supabase-rpc', rpc: 'nuvia_health', args: { p_area: 'search' } }],
   },
   {
     id: 'profiles-circle',
@@ -57,7 +57,7 @@ export const SERVICES: readonly ServiceDefinition[] = [
     description: 'Profiles, following, Circle and privacy settings',
     group: 'core',
     intervalMinutes: 5,
-    checks: [{ id: 'database-read', kind: 'supabase-rpc', rpc: 'nuvia_health' }],
+    checks: [{ id: 'database-read', kind: 'supabase-rpc', rpc: 'nuvia_health', args: { p_area: 'profiles' } }],
   },
   {
     id: 'messages-chat',
@@ -65,7 +65,10 @@ export const SERVICES: readonly ServiceDefinition[] = [
     description: 'Sending and receiving messages in real time',
     group: 'core',
     intervalMinutes: 5,
-    checks: [{ id: 'realtime', kind: 'supabase-realtime' }],
+    checks: [
+      { id: 'database-read', kind: 'supabase-rpc', rpc: 'nuvia_health', args: { p_area: 'messages' } },
+      { id: 'realtime', kind: 'supabase-realtime' },
+    ],
   },
   {
     id: 'notifications',
@@ -73,7 +76,10 @@ export const SERVICES: readonly ServiceDefinition[] = [
     description: 'In-app notifications',
     group: 'core',
     intervalMinutes: 5,
-    checks: [{ id: 'realtime', kind: 'supabase-realtime' }],
+    checks: [
+      { id: 'database-read', kind: 'supabase-rpc', rpc: 'nuvia_health', args: { p_area: 'notifications' } },
+      { id: 'realtime', kind: 'supabase-realtime' },
+    ],
   },
   {
     id: 'media',
@@ -82,7 +88,13 @@ export const SERVICES: readonly ServiceDefinition[] = [
     group: 'core',
     intervalMinutes: 5,
     checks: [
-      { id: 'upload-service', kind: 'http', urlEnv: 'NUVIA_MEDIA_WORKER_HEALTH_URL' },
+      {
+        id: 'upload-service',
+        kind: 'http',
+        urlEnv: 'NUVIA_MEDIA_WORKER_HEALTH_URL',
+        // The upload service has no /health page yet: any answer from it means it is alive.
+        expectedStatus: [200, 204, 401, 403, 404, 405],
+      },
       { id: 'media-delivery', kind: 'http', urlEnv: 'NUVIA_MEDIA_PUBLIC_TEST_URL' },
     ],
   },
@@ -95,7 +107,17 @@ export const SERVICES: readonly ServiceDefinition[] = [
     group: 'support',
     // It sleeps when idle on the free hosting plan, so check it rarely and allow a slow wake-up.
     intervalMinutes: 60,
-    checks: [{ id: 'assistant-health', kind: 'http', urlEnv: 'NUVIA_ASSISTANT_HEALTH_URL', timeoutMs: 75_000 }],
+    checks: [
+      {
+        id: 'assistant-health',
+        kind: 'http',
+        urlEnv: 'NUVIA_ASSISTANT_HEALTH_URL',
+        timeoutMs: 75_000,
+        slowMs: 120_000,
+        // No /health page yet: any answer means the server is up.
+        expectedStatus: [200, 204, 404, 405],
+      },
+    ],
   },
   {
     id: 'help-center',
