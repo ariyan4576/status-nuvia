@@ -1,0 +1,36 @@
+name: Monitor dry run
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check (does not stop the run)
+        run: npm run typecheck --workspace @nuvia-status/shared --workspace @nuvia-status/monitor
+        continue-on-error: true
+
+      - name: Run every check once (nothing is saved)
+        run: npm run monitor
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          NUVIA_APP_URL: ${{ vars.NUVIA_APP_URL }}
+          NUVIA_HELP_URL: ${{ vars.NUVIA_HELP_URL }}
+          NUVIA_ASSISTANT_HEALTH_URL: ${{ vars.NUVIA_ASSISTANT_HEALTH_URL }}
+          NUVIA_MEDIA_WORKER_HEALTH_URL: ${{ vars.NUVIA_MEDIA_WORKER_HEALTH_URL }}
+          NUVIA_MEDIA_PUBLIC_TEST_URL: ${{ vars.NUVIA_MEDIA_PUBLIC_TEST_URL }}
