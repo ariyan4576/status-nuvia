@@ -1,0 +1,38 @@
+name: Scheduled maintenance
+description: Announce planned work (team only)
+title: "[Maintenance] "
+labels: ["maintenance"]
+body:
+  - type: checkboxes
+    attributes:
+      label: Affected services
+      options:
+        - label: "Web App"
+        - label: "Sign in & Accounts"
+        - label: "Feed & Recommendations"
+        - label: "Posts"
+        - label: "Reels"
+        - label: "Stories"
+        - label: "Search & Topics"
+        - label: "Media Upload"
+        - label: "Messaging"
+        - label: "Notifications"
+        - label: "Profiles & Circle"
+        - label: "AI Support Assistant"
+        - label: "Help Center"
+  - type: input
+    attributes:
+      label: Starts (UTC)
+      placeholder: "2026-12-20 14:00"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Ends (UTC)
+      placeholder: "2026-12-20 15:00"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Details
+      description: What will happen and what customers may notice.
