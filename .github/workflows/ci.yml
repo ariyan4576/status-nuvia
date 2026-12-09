@@ -23,8 +23,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Type check
-        run: npm run typecheck --workspace @nuvia-status/shared --workspace @nuvia-status/monitor
-
+        run: npm run typecheck --workspace @nuvia-status/shared --workspace @nuvia-status/monitor --workspace @nuvia-status/web
       - name: Lint
         run: npm run lint
 
