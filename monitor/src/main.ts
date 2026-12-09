@@ -1,8 +1,12 @@
 import { appendFileSync } from 'node:fs';
+import type { ComponentState, LatestSnapshot, ServiceDefinition } from '@nuvia-status/shared';
 import { SERVICES } from '../../config/services.config';
 import { runCheck } from './checks/check-runner';
 import type { CheckResult } from './checks/check.types';
+import { evaluateService, isServiceDue } from './evaluate/status-rules';
+import { readEnv } from './lib/env';
 import { log } from './lib/logger';
+import { readLatest, writeLatest } from './storage/data-branch.store';
 
 const LABELS: Record<CheckResult['outcome'], string> = {
   ok: 'OK  ',
@@ -11,10 +15,10 @@ const LABELS: Record<CheckResult['outcome'], string> = {
   skipped: 'SKIP',
 };
 
-async function runAllChecks(): Promise<CheckResult[]> {
+async function runChecksFor(services: readonly ServiceDefinition[]): Promise<CheckResult[]> {
   // Services run side by side; the checks inside one service run one after another.
   const perService = await Promise.all(
-    SERVICES.map(async (service) => {
+    services.map(async (service) => {
       const results: CheckResult[] = [];
       for (const check of service.checks) {
         results.push(await runCheck(service.id, check));
@@ -25,7 +29,7 @@ async function runAllChecks(): Promise<CheckResult[]> {
   return perService.flat();
 }
 
-function printResults(results: CheckResult[]): void {
+function printResults(results: readonly CheckResult[]): void {
   for (const result of results) {
     const speed = result.latencyMs === null ? '' : ` ${result.latencyMs}ms`;
     const detail = result.message ? ` - ${result.message}` : '';
@@ -33,23 +37,76 @@ function printResults(results: CheckResult[]): void {
   }
 }
 
-/** Writes a readable table to the GitHub Actions run page (easy to read on a phone). */
-function writeStepSummary(results: CheckResult[]): void {
+/** Writes readable tables to the GitHub Actions run page (easy to read on a phone). */
+function writeStepSummary(title: string, sections: readonly string[]): void {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (!summaryPath) return;
+  appendFileSync(summaryPath, `## ${title}\n\n${sections.join('\n\n')}\n`);
+}
 
+function resultsTable(results: readonly CheckResult[]): string {
   const rows = results.map((r) => {
     const speed = r.latencyMs === null ? '-' : `${r.latencyMs} ms`;
     return `| ${r.serviceId} | ${r.checkId} | ${LABELS[r.outcome].trim()} | ${speed} | ${r.message ?? ''} |`;
   });
-  const table = ['| Service | Check | Result | Time | Detail |', '|---|---|---|---|---|', ...rows].join('\n');
-  appendFileSync(summaryPath, `## Monitor dry run\n\n${table}\n`);
+  return ['| Service | Check | Result | Time | Detail |', '|---|---|---|---|---|', ...rows].join('\n');
+}
+
+function statesTable(states: readonly ComponentState[]): string {
+  const rows = states.map((s) => `| ${s.id} | ${s.status} | ${s.since} | ${s.message ?? ''} |`);
+  return ['| Service | Status | Since | Note |', '|---|---|---|---|', ...rows].join('\n');
+}
+
+/** No data folder: run every check once and only show the results. */
+async function dryRun(): Promise<void> {
+  const results = await runChecksFor(SERVICES);
+  printResults(results);
+  writeStepSummary('Monitor dry run', [resultsTable(results)]);
+}
+
+/** With a data folder: check what is due, judge it, and write the new snapshot. */
+async function liveRun(dataDir: string): Promise<void> {
+  const now = new Date();
+  const previous = await readLatest(dataDir);
+  const previousById = new Map((previous?.components ?? []).map((state) => [state.id, state]));
+
+  const due = SERVICES.filter((service) => isServiceDue(service, previousById.get(service.id), now));
+  const results = await runChecksFor(due);
+  printResults(results);
+
+  const components = SERVICES.map((service) => {
+    const before = previousById.get(service.id);
+    if (!due.includes(service)) {
+      // Not due yet: keep the last known state (a service always has one once it was due).
+      return before ?? evaluateService({ service, results: [], previous: undefined, now });
+    }
+    return evaluateService({
+      service,
+      results: results.filter((result) => result.serviceId === service.id),
+      previous: before,
+      now,
+    });
+  });
+
+  const snapshot: LatestSnapshot = {
+    schemaVersion: 1,
+    generatedAt: now.toISOString(),
+    components,
+  };
+  await writeLatest(dataDir, snapshot);
+
+  writeStepSummary('Monitor run', [statesTable(components), resultsTable(results)]);
 }
 
 async function main(): Promise<void> {
-  const results = await runAllChecks();
-  printResults(results);
-  writeStepSummary(results);
+  const dataDir = readEnv('STATUS_DATA_DIR');
+  try {
+    if (dataDir) await liveRun(dataDir);
+    else await dryRun();
+  } catch (error) {
+    log.error(error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  }
   // Realtime connections can keep the process alive, so end it explicitly.
   process.exit(0);
 }
