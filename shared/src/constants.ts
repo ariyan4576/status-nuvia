@@ -13,3 +13,15 @@ export const DEFAULT_CHECK_TIMEOUT_MS = 10_000;
 
 /** A successful check slower than this counts as "degraded". */
 export const DEFAULT_SLOW_MS = 3_000;
+
+/** After a failed check, wait this long and try once more before calling it a failure. */
+export const CHECK_RETRY_DELAY_MS = 5_000;
+
+/** A service is "due" a little early, so GitHub's small scheduling delays never skip a turn. */
+export const SERVICE_DUE_TOLERANCE_MS = 90_000;
+
+/**
+ * Services checked less often than this (in minutes) are confirmed by the retry alone,
+ * because waiting for a second run would take hours.
+ */
+export const SINGLE_CONFIRMATION_INTERVAL_MINUTES = 30;
