@@ -8,3 +8,4 @@ export * from './schemas/common.schema';
 export * from './schemas/latest.schema';
 export * from './schemas/incidents.schema';
 export * from './schemas/history.schema';
+export * from './staleness';
