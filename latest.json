@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2027-01-02T14:07:18.511Z",
+  "components": [
+    {
+      "id": "web-app",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 326,
+      "message": null
+    },
+    {
+      "id": "accounts",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 1241,
+      "message": null
+    },
+    {
+      "id": "feed",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 1543,
+      "message": null
+    },
+    {
+      "id": "posts",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 1542,
+      "message": null
+    },
+    {
+      "id": "reels",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 1519,
+      "message": null
+    },
+    {
+      "id": "stories",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 1510,
+      "message": null
+    },
+    {
+      "id": "search",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 1519,
+      "message": null
+    },
+    {
+      "id": "media",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 307,
+      "message": null
+    },
+    {
+      "id": "messaging",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 1519,
+      "message": null
+    },
+    {
+      "id": "notifications",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 1510,
+      "message": null
+    },
+    {
+      "id": "profiles-circle",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 1539,
+      "message": null
+    },
+    {
+      "id": "ai-assistant",
+      "status": "major_outage",
+      "since": "2027-01-02T14:07:18.511Z",
+      "consecutiveFailures": 1,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 32,
+      "message": "assistant-health: Unexpected status 429"
+    },
+    {
+      "id": "help-center",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2027-01-02T14:07:18.511Z",
+      "latencyMs": 451,
+      "message": null
+    }
+  ]
+}
