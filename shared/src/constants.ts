@@ -12,7 +12,7 @@ export const FAILURES_BEFORE_OUTAGE = 2;
 export const DEFAULT_CHECK_TIMEOUT_MS = 10_000;
 
 /** A successful check slower than this counts as "degraded". */
-export const DEFAULT_SLOW_MS = 3_000;
+export const DEFAULT_SLOW_MS = 5_000;
 
 /** After a failed check, wait this long and try once more before calling it a failure. */
 export const CHECK_RETRY_DELAY_MS = 5_000;
