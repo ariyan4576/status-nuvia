@@ -6,8 +6,8 @@ import type { CheckResult } from './checks/check.types';
 import { evaluateService, isServiceDue } from './evaluate/status-rules';
 import { readEnv } from './lib/env';
 import { log } from './lib/logger';
-import { readLatest, writeLatest } from './storage/data-branch.store';
-
+import { readLatest, readMonthlyHistory, writeLatest, writeMonthlyHistory } from './storage/data-branch.store';
+import { applySamples, dayKey, emptyMonth, monthKey, type RunSample } from './storage/history-rollup';
 const LABELS: Record<CheckResult['outcome'], string> = {
   ok: 'OK  ',
   slow: 'SLOW',
@@ -95,6 +95,15 @@ async function liveRun(dataDir: string): Promise<void> {
   };
   await writeLatest(dataDir, snapshot);
 
+    // Add this run to today's totals (only services that were really measured count).
+  const measuredIds = new Set(results.filter((r) => r.outcome !== 'skipped').map((r) => r.serviceId));
+  const samples: RunSample[] = components
+    .filter((state) => measuredIds.has(state.id))
+    .map((state) => ({ serviceId: state.id, status: state.status }));
+  const month = monthKey(now);
+  const history = (await readMonthlyHistory(dataDir, month)) ?? emptyMonth(month);
+  await writeMonthlyHistory(dataDir, applySamples(history, dayKey(now), samples));
+  
   writeStepSummary('Monitor run', [statesTable(components), resultsTable(results)]);
 }
 
