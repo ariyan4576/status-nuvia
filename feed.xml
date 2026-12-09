@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Nuvia Status</title>
+    <link>https://ariyan4576.github.io/status-nuvia/</link>
+    <description>Incidents and maintenance announcements for Nuvia</description>
+    <lastBuildDate>Sat, 12 Dec 2026 09:56:13 GMT</lastBuildDate>
+    <item>
+      <title>[Resolved] [Incident]</title>
+      <link>https://github.com/ariyan4576/status-nuvia/issues/1</link>
+      <guid isPermaLink="false">1-resolved-2026-12-09T15:35:35Z</guid>
+      <pubDate>Wed, 09 Dec 2026 15:35:35 GMT</pubDate>
+      <description>The problem is fixed.</description>
+    </item>
+    <item>
+      <title>[Investigating] [Incident]</title>
+      <link>https://github.com/ariyan4576/status-nuvia/issues/1</link>
+      <guid isPermaLink="false">1-investigating-2026-12-09T15:27:46Z</guid>
+      <pubDate>Wed, 09 Dec 2026 15:27:46 GMT</pubDate>
+      <description>#Monitoring: We are currently investigating an issue where newly published posts are not appearing in users&apos; News Feeds. Some users may experience delays in seeing their published content. Our team is working to identify the cause and resolve the issue.</description>
+    </item>
+  </channel>
+</rss>

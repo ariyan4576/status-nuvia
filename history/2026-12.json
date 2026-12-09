@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "month": "2026-12",
+  "components": {
+    "web-app": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "accounts": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "feed": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "posts": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "reels": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "stories": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "search": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "media": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "messaging": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "notifications": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "profiles-circle": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "ai-assistant": [
+      {
+        "date": "2026-12-09",
+        "checks": 3,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ],
+    "help-center": [
+      {
+        "date": "2026-12-09",
+        "checks": 4,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-10",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-11",
+        "checks": 2,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      },
+      {
+        "date": "2026-12-12",
+        "checks": 1,
+        "failures": 0,
+        "slowChecks": 0,
+        "uptimePercent": 100,
+        "worstStatus": "operational"
+      }
+    ]
+  }
+}

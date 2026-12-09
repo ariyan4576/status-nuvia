@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-12T09:56:13.171Z",
+  "incidents": [
+    {
+      "id": 1,
+      "title": "[Incident]",
+      "stage": "resolved",
+      "impact": "major_outage",
+      "componentIds": [
+        "posts"
+      ],
+      "startedAt": "2026-12-09T15:27:46Z",
+      "resolvedAt": "2026-12-09T15:35:35Z",
+      "updates": [
+        {
+          "stage": "investigating",
+          "message": "#Monitoring: We are currently investigating an issue where newly published posts are not appearing in users' News Feeds. Some users may experience delays in seeing their published content. Our team is working to identify the cause and resolve the issue.",
+          "createdAt": "2026-12-09T15:27:46Z"
+        },
+        {
+          "stage": "resolved",
+          "message": "The problem is fixed.",
+          "createdAt": "2026-12-09T15:35:35Z"
+        }
+      ],
+      "url": "https://github.com/ariyan4576/status-nuvia/issues/1"
+    }
+  ],
+  "maintenances": []
+}

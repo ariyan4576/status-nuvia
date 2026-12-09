@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-12T09:56:13.171Z",
+  "components": [
+    {
+      "id": "web-app",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 376,
+      "message": null
+    },
+    {
+      "id": "accounts",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 1227,
+      "message": null
+    },
+    {
+      "id": "feed",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 1643,
+      "message": null
+    },
+    {
+      "id": "posts",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 1626,
+      "message": null
+    },
+    {
+      "id": "reels",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 1604,
+      "message": null
+    },
+    {
+      "id": "stories",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 1603,
+      "message": null
+    },
+    {
+      "id": "search",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 1604,
+      "message": null
+    },
+    {
+      "id": "media",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 790,
+      "message": null
+    },
+    {
+      "id": "messaging",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 1609,
+      "message": null
+    },
+    {
+      "id": "notifications",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 1593,
+      "message": null
+    },
+    {
+      "id": "profiles-circle",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 1617,
+      "message": null
+    },
+    {
+      "id": "ai-assistant",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 57631,
+      "message": null
+    },
+    {
+      "id": "help-center",
+      "status": "operational",
+      "since": "2026-12-09T10:09:23.030Z",
+      "consecutiveFailures": 0,
+      "lastCheckedAt": "2026-12-12T09:56:13.171Z",
+      "latencyMs": 626,
+      "message": null
+    }
+  ]
+}
