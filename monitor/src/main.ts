@@ -6,7 +6,16 @@ import type { CheckResult } from './checks/check.types';
 import { evaluateService, isServiceDue } from './evaluate/status-rules';
 import { readEnv } from './lib/env';
 import { log } from './lib/logger';
-import { readLatest, readMonthlyHistory, writeLatest, writeMonthlyHistory } from './storage/data-branch.store';
+import { buildFeed } from './feeds/rss.builder';
+import { readRepoRef, syncIncidents } from './incidents/github-issues.sync';
+import {
+  readLatest,
+  readMonthlyHistory,
+  writeIncidents,
+  writeLatest,
+  writeMonthlyHistory,
+  writeTextFile,
+} from './storage/data-branch.store';
 import { applySamples, dayKey, emptyMonth, monthKey, type RunSample } from './storage/history-rollup';
 const LABELS: Record<CheckResult['outcome'], string> = {
   ok: 'OK  ',
@@ -103,8 +112,25 @@ async function liveRun(dataDir: string): Promise<void> {
   const month = monthKey(now);
   const history = (await readMonthlyHistory(dataDir, month)) ?? emptyMonth(month);
   await writeMonthlyHistory(dataDir, applySamples(history, dayKey(now), samples));
+    await publishIncidents(dataDir, now);
   
   writeStepSummary('Monitor run', [statesTable(components), resultsTable(results)]);
+}
+
+
+/** Copies announcements from GitHub Issues. A failure here never stops the status checks. */
+async function publishIncidents(dataDir: string, now: Date): Promise<void> {
+  const token = readEnv('GITHUB_TOKEN');
+  const ref = readRepoRef();
+  if (!token || !ref) return;
+
+  try {
+    const snapshot = await syncIncidents(token, ref, SERVICES, now);
+    await writeIncidents(dataDir, snapshot);
+    await writeTextFile(dataDir, 'feed.xml', buildFeed(snapshot.incidents, `https://${ref.owner}.github.io/${ref.repo}/`, now));
+  } catch (error) {
+    log.warn(`Could not update incidents: ${error instanceof Error ? error.message : String(error)}`);
+  }
 }
 
 async function main(): Promise<void> {
