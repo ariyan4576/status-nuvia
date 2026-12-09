@@ -1,4 +1,4 @@
-import { DEFAULT_SLOW_MS, type CheckDefinition } from '@nuvia-status/shared';
+import { CHECK_RETRY_DELAY_MS, DEFAULT_SLOW_MS, type CheckDefinition } from '@nuvia-status/shared';
 import { nowIso } from '../lib/time';
 import { runHttpCheck } from './http.check';
 import { runSupabaseAuthHealthCheck } from './supabase-auth-health.check';
@@ -25,9 +25,19 @@ function judge(execution: CheckExecution, slowMs: number): CheckOutcome {
   return execution.latencyMs !== null && execution.latencyMs > slowMs ? 'slow' : 'ok';
 }
 
-/** Runs one check and always returns a result, never throws. */
+const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Runs one check and always returns a result, never throws.
+ * A failed check is tried once more after a short pause, so a single hiccup is not reported.
+ */
 export async function runCheck(serviceId: string, check: CheckDefinition): Promise<CheckResult> {
-  const execution = await execute(check);
+  let execution = await execute(check);
+  if (execution.state === 'failed') {
+    await sleep(CHECK_RETRY_DELAY_MS);
+    execution = await execute(check);
+  }
+
   return {
     serviceId,
     checkId: check.id,
