@@ -1,8 +1,10 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
+  incidentsSnapshotSchema,
   latestSnapshotSchema,
   monthlyHistorySchema,
+  type IncidentsSnapshot,
   type LatestSnapshot,
   type MonthlyHistory,
 } from '@nuvia-status/shared';
@@ -58,4 +60,13 @@ export function readMonthlyHistory(dataDir: string, month: string): Promise<Mont
 export async function writeMonthlyHistory(dataDir: string, history: MonthlyHistory): Promise<void> {
   monthlyHistorySchema.parse(history);
   await writeJsonAtomic(dataDir, `history/${history.month}.json`, history);
+}
+
+export async function writeIncidents(dataDir: string, snapshot: IncidentsSnapshot): Promise<void> {
+  incidentsSnapshotSchema.parse(snapshot);
+  await writeJsonAtomic(dataDir, 'incidents.json', snapshot);
+}
+
+export async function writeTextFile(dataDir: string, fileName: string, content: string): Promise<void> {
+  await writeFile(path.join(dataDir, fileName), content, 'utf8');
 }
