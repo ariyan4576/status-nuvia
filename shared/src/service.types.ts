@@ -1,6 +1,6 @@
 import type { ComponentStatus } from './status.types';
 
-export const SERVICE_GROUPS = ['core', 'support', 'third_party'] as const;
+export const SERVICE_GROUPS = ['core', 'content', 'social', 'support'] as const;
 export type ServiceGroup = (typeof SERVICE_GROUPS)[number];
 
 interface BaseCheck {
