@@ -1,6 +1,12 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { latestSnapshotSchema, type LatestSnapshot } from '@nuvia-status/shared';
+import {
+  latestSnapshotSchema,
+  monthlyHistorySchema,
+  type LatestSnapshot,
+  type MonthlyHistory,
+} from '@nuvia-status/shared';
+import type { ZodType } from 'zod';
 import { log } from '../lib/logger';
 
 const LATEST_FILE = 'latest.json';
@@ -14,28 +20,42 @@ export async function writeJsonAtomic(dataDir: string, fileName: string, data: u
   await rename(temporary, target);
 }
 
-/** The previous run's snapshot, or null if there is none (or it cannot be trusted). */
-export async function readLatest(dataDir: string): Promise<LatestSnapshot | null> {
+/** Reads and checks a data file. Missing or unusable files give null, so a fresh start is always possible. */
+async function readValidated<T>(dataDir: string, fileName: string, schema: ZodType<T>): Promise<T | null> {
   let raw: string;
   try {
-    raw = await readFile(path.join(dataDir, LATEST_FILE), 'utf8');
+    raw = await readFile(path.join(dataDir, fileName), 'utf8');
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
     throw error;
   }
 
   try {
-    const parsed = latestSnapshotSchema.safeParse(JSON.parse(raw));
+    const parsed = schema.safeParse(JSON.parse(raw));
     if (parsed.success) return parsed.data;
-    log.warn('latest.json has an unexpected shape, starting fresh');
+    log.warn(`${fileName} has an unexpected shape, starting fresh`);
   } catch {
-    log.warn('latest.json is not valid JSON, starting fresh');
+    log.warn(`${fileName} is not valid JSON, starting fresh`);
   }
   return null;
+}
+
+export function readLatest(dataDir: string): Promise<LatestSnapshot | null> {
+  return readValidated(dataDir, LATEST_FILE, latestSnapshotSchema);
 }
 
 export async function writeLatest(dataDir: string, snapshot: LatestSnapshot): Promise<void> {
   // Never publish something the website could not read.
   latestSnapshotSchema.parse(snapshot);
   await writeJsonAtomic(dataDir, LATEST_FILE, snapshot);
+}
+
+/** "2026-12" -> history/2026-12.json */
+export function readMonthlyHistory(dataDir: string, month: string): Promise<MonthlyHistory | null> {
+  return readValidated(dataDir, `history/${month}.json`, monthlyHistorySchema);
+}
+
+export async function writeMonthlyHistory(dataDir: string, history: MonthlyHistory): Promise<void> {
+  monthlyHistorySchema.parse(history);
+  await writeJsonAtomic(dataDir, `history/${history.month}.json`, history);
 }
