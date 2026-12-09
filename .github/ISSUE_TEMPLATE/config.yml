@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Need help with Nuvia?
+    url: https://help-nuvia.pages.dev/en/contact/
+    about: This repository is only for status announcements. Please use the Help Center for support.
