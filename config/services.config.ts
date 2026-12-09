@@ -152,7 +152,13 @@ export const SERVICES: readonly ServiceDefinition[] = [
     intervalMinutes: 15,
     maxSeverity: 'degraded',
     checks: [
-      { id: 'nearby-places', kind: 'http', url: 'https://overpass-api.de/api/status' },
+            {
+        id: 'nearby-places',
+        kind: 'http',
+        url: 'https://overpass-api.de/api/status',
+        timeoutMs: 25_000,
+        slowMs: 20_000,
+      },
       { id: 'place-search', kind: 'http', url: 'https://nominatim.openstreetmap.org/status.php' },
     ],
   },
