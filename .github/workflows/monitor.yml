@@ -2,9 +2,8 @@ name: Monitor
 
 on:
   workflow_dispatch:
-  # Switch this on only after a manual run looks right (remove the leading "# "):
-  # schedule:
-  #   - cron: '*/5 * * * *'
+  schedule:
+    - cron: '*/5 * * * *'
 
 concurrency:
   group: monitor
@@ -12,6 +11,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: read
 
 jobs:
   monitor:
@@ -38,6 +38,7 @@ jobs:
         run: npm run monitor
         env:
           STATUS_DATA_DIR: ${{ github.workspace }}/status-data
+          GITHUB_TOKEN: ${{ github.token }}
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           NUVIA_APP_URL: ${{ vars.NUVIA_APP_URL }}
