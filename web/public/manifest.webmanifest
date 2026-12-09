@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Nuvia Status",
+  "short_name": "Nuvia Status",
+  "description": "Live status of Nuvia services",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./favicon.png",
+      "sizes": "424x424",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
