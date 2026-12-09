@@ -1,0 +1,37 @@
+name: Incident
+description: Announce a problem affecting Nuvia (team only)
+title: "[Incident] "
+labels: ["incident"]
+body:
+  - type: checkboxes
+    attributes:
+      label: Affected services
+      options:
+        - label: "Web App"
+        - label: "Sign in & Accounts"
+        - label: "Feed & Recommendations"
+        - label: "Posts"
+        - label: "Reels"
+        - label: "Stories"
+        - label: "Search & Topics"
+        - label: "Media Upload"
+        - label: "Messaging"
+        - label: "Notifications"
+        - label: "Profiles & Circle"
+        - label: "AI Support Assistant"
+        - label: "Help Center"
+  - type: dropdown
+    attributes:
+      label: Impact
+      options:
+        - Degraded performance
+        - Partial outage
+        - Major outage
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What is happening?
+      description: One or two plain sentences for customers.
+    validations:
+      required: true
