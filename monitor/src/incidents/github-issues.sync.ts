@@ -18,6 +18,8 @@ import {
 
 /** Only the team may announce things on a public repository. */
 const TRUSTED = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
+const isTrusted = (association: string | undefined): boolean =>
+association !== undefined && TRUSTED.has(association);
 const LOOKBACK_DAYS = 45;
 const DAY_MS = 86_400_000;
 
@@ -34,14 +36,14 @@ interface IssueLike {
   created_at: string;
   closed_at: string | null;
   html_url: string;
-  author_association: string;
+  author_association?: string | undefined;
   pull_request?: unknown;
 }
 
 interface CommentLike {
   body?: string | null;
   created_at: string;
-  author_association: string;
+  author_association?: string | undefined;
 }
 
 export function readRepoRef(): RepoRef | null {
@@ -62,7 +64,7 @@ export function buildIncident(
   ];
 
   for (const comment of comments) {
-    if (!TRUSTED.has(comment.author_association)) continue;
+    if (!isTrusted(comment.author_association)) continue;
     const parsed = parseUpdateComment(comment.body ?? '');
     if (parsed) updates.push({ ...parsed, createdAt: comment.created_at });
   }
@@ -132,7 +134,7 @@ export async function syncIncidents(
 
   const incidents: Incident[] = [];
   for (const issue of await list('incident')) {
-    if (issue.pull_request || !TRUSTED.has(issue.author_association)) continue;
+        if (issue.pull_request || !isTrusted(issue.author_association)) continue;
     const comments = await octokit.paginate(octokit.rest.issues.listComments, {
       ...ref,
       issue_number: issue.number,
@@ -143,7 +145,7 @@ export async function syncIncidents(
 
   const maintenances: Maintenance[] = [];
   for (const issue of await list('maintenance')) {
-    if (issue.pull_request || !TRUSTED.has(issue.author_association)) continue;
+        if (issue.pull_request || !isTrusted(issue.author_association)) continue;
     const item = buildMaintenance(issue, services, now);
     if (item) maintenances.push(item);
   }
